@@ -1,101 +1,68 @@
-﻿class Program
+﻿using System;
+
+namespace HomeWork
 {
-    static void Main(string[] args)
+    internal class Program
     {
-        //    Console.WriteLine("Enter first integer:");
-        //    if (!int.TryParse(Console.ReadLine(), out var a))
-        //    {
-        //        Console.WriteLine("Not a number!");
-        //        return;
-        //    }
-
-        //    Console.WriteLine("Enter second integer:");
-        //    if (!int.TryParse(Console.ReadLine(), out var b))
-        //    {
-        //        Console.WriteLine("Not a number!");
-        //        return;
-        //    }
-
-        //    Console.WriteLine("Enter operator (&, |, ^):");
-        //    string? op = Console.ReadLine();
-
-        //    if (string.IsNullOrWhiteSpace(op) || op.Length != 1)
-        //    {
-        //        Console.WriteLine("Error");
-        //        return;
-        //    }
-
-        //    int result;
-
-        //    switch (op)
-        //    {
-        //        case "&":
-        //            result = a & b;
-        //            break;
-
-        //        case "|":
-        //            result = a | b;
-        //            break;
-
-        //        case "^":
-        //            result = a ^ b;
-        //            break;
-
-        //        default:
-        //            Console.WriteLine("Error: operator must be &, |, or ^.");
-        //            return;
-        //    }
-
-        //    Console.WriteLine($"Decimal: {result}");
-        //    Console.WriteLine($"Binary: {Convert.ToString(result, 2)}");
-        //    Console.WriteLine($"Hexadecimal: {result:X}");
-        //}
-   
+        static void Main(string[] args)
         {
-            int[] fibonacciArray = { 0, 1, 1, 2, 3, 5, 8, 13 };
+            // Задание 1. С помощью цикла for (или while) выведите первые 10 чисел Фиббоначи
+            Console.WriteLine("Результат выполнения задания 1");
+            int first = 0;
+            int second = 1;
 
-            string[] monthsArray =
+            for (int i = 0; i < 10; i++)
             {
-                "January", "February", "March", "April",
-                "May", "June", "July", "August",
-                "September", "October", "November", "December"
-            };
+                Console.WriteLine(first);
+                int next = first + second;
+                first = second;
+                second = next;
+            }
 
-            int[,] matrixArray =
+            Console.WriteLine();
+
+            // Задание 2. Используя цикл for, выведите все чётные числа от 2 до 20
+            Console.WriteLine("Результат выполнения задания 2");
+            for (int i = 2; i <= 20; i += 2)
             {
-                { 2, 3, 4 },
-                { 4, 9, 16 },
-                { 8, 27, 64 }
-            };
+                Console.WriteLine(i);
+            }
 
-            double[][] jaggedArray =
+            Console.WriteLine();
+
+            // Задание 3. С помощью вложенных циклов for выведите таблицу умножения от 1 до 5. Каждая строка таблицы должна быть выведена в отдельной строке.
+            Console.WriteLine("Результат выполнения задания 3");
+            for (int i = 1; i <= 5; i++)
             {
-                new double[] { 1, 2, 3, 4, 5 },
-                new double[] { Math.E, Math.PI },
-                new double[] { Math.Log10(1), Math.Log10(10), Math.Log10(100), Math.Log10(1000) }
-            };
+                for (int j = 1; j <= 5; j++)
+                {
+                    Console.Write(i * j + "\t");
+                }
 
-            int[] array = { 1, 2, 3, 4, 5 };
-            int[] array2 = { 7, 8, 9, 10, 11, 12, 13 };
+                Console.WriteLine();
+            }
 
-            var result = CopyArrays(array, array2, 3);
-            Console.WriteLine("Результат копирования по заданию 5");
-            Console.WriteLine(string.Join(", ", result));
+            Console.WriteLine();
 
-            ResizeArray(ref array, array.Length * 2);
-            Console.WriteLine("Изменение размера массива по заданию 6:");
-            Console.WriteLine(string.Join(", ", array));
-        }
+            // Задание 4. Дана строка string password = “qwerty”; Напишите программу для ввода пароля, которая считывает пользовательский ввод Console.ReadLine. Подсказка: используйте do-while
+            Console.WriteLine("Результат выполнения задания 4");
+            string password = "qwerty";
+            string userInput;
 
-        static int[] CopyArrays(int[] source, int[] destination, int length)
-        {
-            Array.Copy(source, destination, length);
-            return destination;
-        }
+            do
+            {
+                Console.Write("Введите пароль: ");
+                userInput = Console.ReadLine() ?? "";
 
-        static void ResizeArray(ref int[] array, int newSize)
-        {
-            Array.Resize(ref array, newSize);
+                if (userInput != password)
+                {
+                    Console.WriteLine("Пароль не верный");
+                }
+
+            }
+            while (userInput != password);
+
+            Console.WriteLine("Пароль верный");
         }
     }
 }
